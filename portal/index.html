@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)">
+    <title>VPS Portal</title>
+    <meta name="description" content="Personal services available through Tailscale.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Personal VPS</p>
+        <h1 id="page-title">VPS Portal</h1>
+        <p class="subtitle">Personal services available through Tailscale</p>
+      </section>
+
+      <section class="services-section" aria-labelledby="services-title">
+        <div class="section-heading">
+          <h2 id="services-title">Services</h2>
+          <p id="service-count" class="service-count" aria-live="polite">Loading</p>
+        </div>
+
+        <div id="services" class="services-grid" aria-live="polite" aria-busy="true">
+          <div class="loading-card" role="status">
+            <span class="loading-dot" aria-hidden="true"></span>
+            Loading services
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Served by Nginx</span>
+    </footer>
+  </body>
+</html>

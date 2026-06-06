@@ -1,0 +1,16 @@
+[
+  {
+    "name": "ATC Hub",
+    "path": "/atc-hub/",
+    "description": "Aviation training and ATC reference hub.",
+    "type": "static",
+    "status": "available"
+  },
+  {
+    "name": "Zane",
+    "path": "/zane/",
+    "description": "Personal music player.",
+    "type": "webapp",
+    "status": "available"
+  }
+]

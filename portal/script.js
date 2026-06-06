@@ -15,6 +15,13 @@
     return badge;
   }
 
+  function getServiceMode(service) {
+    if (service.target && service.target.mode) {
+      return service.target.mode;
+    }
+    return service.type;
+  }
+
   function createServiceCard(service) {
     const card = document.createElement("a");
     card.className = "service-card";
@@ -33,7 +40,7 @@
     const badges = document.createElement("div");
     badges.className = "badge-stack";
     badges.append(
-      createBadge(formatStatus(service.type)),
+      createBadge(formatStatus(getServiceMode(service))),
       createBadge(formatStatus(service.status), `status-${service.status || "available"}`),
     );
 

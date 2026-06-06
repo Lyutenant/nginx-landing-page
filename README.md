@@ -1,9 +1,6 @@
 # VPS Portal
 
-A lightweight static Nginx landing page for a personal VPS portal. The page loads `portal/services.json` in the browser and renders fully clickable service cards for:
-
-- `/atc-hub/`
-- `/zane/`
+A lightweight static Nginx landing page for a personal VPS portal. The page loads `portal/services.json` in the browser and renders fully clickable service cards from that template.
 
 No backend, build step, npm packages, CDN assets, tracking scripts, or external fonts are required.
 
@@ -31,7 +28,7 @@ If your Nginx worker uses a different user than `www-data`, adjust the ownership
 
 ## Nginx Root Configuration
 
-Configure the server block for the root portal:
+Configure the server block so `/` serves the portal. Keep your existing app locations below it:
 
 ```nginx
 server {
@@ -45,12 +42,18 @@ server {
         try_files $uri $uri/ /index.html;
     }
 
-    location /atc-hub/ {
-        # Existing ATC Hub config.
+    location /static-example/ {
+        alias /var/www/static-example/;
+        index index.html;
+        try_files $uri $uri/ /static-example/index.html;
     }
 
-    location /zane/ {
-        # Existing Zane config.
+    location /proxied-example/ {
+        proxy_pass http://127.0.0.1:5001/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
 ```
@@ -64,16 +67,67 @@ sudo systemctl reload nginx
 
 ## Updating Services
 
-Edit `portal/services.json` to add, remove, or rename cards. Each service should include:
+`portal/services.json` is intentionally a template. Replace the made-up examples with your real routes before deploying.
+
+The portal only uses `path` for the clickable card link. For proxied apps, keep `path` as the public Nginx route, not the local upstream port. Nginx should handle the proxying.
+
+### Static HTML Page
+
+Use this shape for a page served directly by Nginx from files on disk:
 
 ```json
 {
-  "name": "Service Name",
-  "path": "/absolute-path/",
-  "description": "Short description.",
+  "name": "Static Service",
+  "path": "/static-service/",
+  "description": "Static HTML pages served directly by Nginx.",
   "type": "static",
-  "status": "available"
+  "status": "available",
+  "target": {
+    "mode": "static",
+    "root": "/var/www/static-service",
+    "index": "index.html"
+  }
 }
 ```
 
-Use absolute paths for services so links work correctly from the portal root.
+Example Nginx location:
+
+```nginx
+location /static-service/ {
+    alias /var/www/static-service/;
+    index index.html;
+    try_files $uri $uri/ /static-service/index.html;
+}
+```
+
+### Reverse-Proxied Port App
+
+Use this shape for a web app running on a local port:
+
+```json
+{
+  "name": "Port App",
+  "path": "/port-app/",
+  "description": "Web app reverse-proxied by Nginx to a local service port.",
+  "type": "webapp",
+  "status": "available",
+  "target": {
+    "mode": "proxy",
+    "upstream": "http://127.0.0.1:5001/"
+  }
+}
+```
+
+Example Nginx location:
+
+```nginx
+location /port-app/ {
+    proxy_pass http://127.0.0.1:5001/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
+
+Always use absolute paths such as `/static-service/` or `/port-app/` so links work correctly from the portal root.

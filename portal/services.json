@@ -1,16 +1,25 @@
 [
   {
-    "name": "ATC Hub",
-    "path": "/atc-hub/",
-    "description": "Aviation training and ATC reference hub.",
+    "name": "Atlas Notes",
+    "path": "/atlas/",
+    "description": "Static HTML reference pages served directly by Nginx.",
     "type": "static",
-    "status": "available"
+    "status": "available",
+    "target": {
+      "mode": "static",
+      "root": "/var/www/atlas",
+      "index": "index.html"
+    }
   },
   {
-    "name": "Zane",
-    "path": "/zane/",
-    "description": "Personal music player.",
+    "name": "Echo Player",
+    "path": "/echo/",
+    "description": "Web app route reverse-proxied by Nginx to a local service port.",
     "type": "webapp",
-    "status": "available"
+    "status": "available",
+    "target": {
+      "mode": "proxy",
+      "upstream": "http://127.0.0.1:5001/"
+    }
   }
 ]

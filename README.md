@@ -1,21 +1,20 @@
 # VPS Portal
 
-A lightweight static Nginx landing page for a personal VPS portal. The page loads `services.json` in the browser and renders fully clickable service cards for:
+A lightweight static Nginx landing page for a personal VPS portal. The page loads `portal/services.json` in the browser and renders fully clickable service cards for:
 
 - `/atc-hub/`
 - `/zane/`
 
 No backend, build step, npm packages, CDN assets, tracking scripts, or external fonts are required.
 
-## Files
+## Project Layout
 
 ```text
 portal/
 |-- index.html
 |-- style.css
 |-- script.js
-|-- services.json
-`-- README.md
+`-- services.json
 ```
 
 ## Deploy to `/var/www/portal/`
@@ -65,7 +64,7 @@ sudo systemctl reload nginx
 
 ## Updating Services
 
-Edit `services.json` to add, remove, or rename cards. Each service should include:
+Edit `portal/services.json` to add, remove, or rename cards. Each service should include:
 
 ```json
 {

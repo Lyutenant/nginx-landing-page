@@ -8,11 +8,52 @@ No backend, build step, npm packages, CDN assets, tracking scripts, or external 
 
 ```text
 portal/
+|-- icons/
+|   |-- apple-touch-icon.png
+|   `-- options/
 |-- index.html
 |-- style.css
 |-- script.js
 `-- services.json
 ```
+
+## Home Screen Icon
+
+This template uses Safari's preferred Apple Touch Icon mechanism for iPhone and iPad Home Screen shortcuts:
+
+```html
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+```
+
+The active icon must exist at `/icons/apple-touch-icon.png` after deployment. The included default icon is only a placeholder; replace it with one that identifies the machine.
+
+Keep your icon choices in `portal/icons/options/`. Preserve the original PNG filenames if that makes them easier to recognize:
+
+```text
+portal/icons/
+|-- apple-touch-icon.png
+`-- options/
+    |-- macbook_abstract.png
+    |-- macmini_abstract.png
+    |-- macstudio_abstract.png
+    |-- pc_abstract.png
+    |-- raspberrypi_abstract.png
+    `-- vps_abstract.png
+```
+
+To choose the active icon before deployment, copy one option to the fixed path used by `index.html`:
+
+```sh
+cp portal/icons/options/vps_abstract.png portal/icons/apple-touch-icon.png
+```
+
+On the VPS after deployment, the equivalent command is:
+
+```sh
+cp /var/www/portal/icons/options/vps_abstract.png /var/www/portal/icons/apple-touch-icon.png
+```
+
+iOS can cache Home Screen icons aggressively. If you change the icon for a machine, delete the old Home Screen shortcut and add it again from Safari.
 
 ## Deploy to `/var/www/portal/`
 
